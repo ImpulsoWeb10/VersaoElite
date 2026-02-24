@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empresa Exemplo - Versão Elite</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#eef2f7;
+color:#333;
+scroll-behavior:smooth;
+}
+
+/* HEADER FIXO */
+header{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(255,255,255,0.9);
+backdrop-filter:blur(10px);
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+padding:15px 0;
+text-align:center;
+z-index:1000;
+font-weight:bold;
+}
+
+header span{
+color:#0d6efd;
+}
+
+/* HERO */
+.hero{
+margin-top:70px;
+background:linear-gradient(135deg,#0d6efd,#084298);
+color:white;
+padding:120px 20px;
+text-align:center;
+}
+
+.cta{
+display:inline-block;
+margin-top:20px;
+padding:14px 35px;
+background:#25d366;
+color:white;
+border-radius:40px;
+text-decoration:none;
+font-weight:bold;
+position:relative;
+overflow:hidden;
+animation:pulse 2s infinite;
+transition:0.3s;
+}
+
+.cta:hover{
+transform:scale(1.05);
+background:#1ebe5d;
+}
+
+.cta::after{
+content:"";
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(120deg,transparent,rgba(255,255,255,0.6),transparent);
+animation:brilho 3s infinite;
+}
+
+/* SECTIONS */
+section{
+padding:90px 20px;
+text-align:center;
+opacity:0;
+transform:translateY(40px);
+transition:all 0.8s ease;
+}
+
+section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* CARDS VIDRO */
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:25px;
+max-width:1100px;
+margin:auto;
+}
+
+.card{
+background:rgba(255,255,255,0.6);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:15px;
+cursor:pointer;
+transition:0.4s;
+box-shadow:0 8px 25px rgba(0,0,0,0.1);
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 35px rgba(0,0,0,0.2);
+}
+
+.icon{
+font-size:40px;
+color:#0d6efd;
+margin-bottom:15px;
+}
+
+/* CONTADOR */
+.contadores{
+display:flex;
+justify-content:center;
+gap:50px;
+flex-wrap:wrap;
+margin-top:40px;
+}
+
+.numero{
+font-size:40px;
+font-weight:bold;
+color:#0d6efd;
+}
+
+/* AVALIAÇÃO */
+.faixa-avaliacao{
+background:#445a7c;
+color:white;
+}
+
+.stars i{
+color:#ffc107;
+opacity:0;
+animation:starAnim 1s forwards;
+}
+
+.stars i:nth-child(1){animation-delay:0.2s;}
+.stars i:nth-child(2){animation-delay:0.4s;}
+.stars i:nth-child(3){animation-delay:0.6s;}
+.stars i:nth-child(4){animation-delay:0.8s;}
+.stars i:nth-child(5){animation-delay:1s;}
+
+@keyframes starAnim{to{opacity:1;}}
+
+/* BOTÕES */
+.btn-google{
+display:inline-block;
+margin-top:20px;
+padding:12px 30px;
+background:white;
+color:#000;
+border-radius:30px;
+text-decoration:none;
+font-weight:bold;
+transition:0.4s;
+}
+
+.btn-google:hover{
+background:#ea4335;
+color:white;
+}
+
+/* WHATS FIXO */
+.whats-fixo{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25d366;
+color:white;
+width:60px;
+height:60px;
+display:flex;
+justify-content:center;
+align-items:center;
+border-radius:50%;
+font-size:28px;
+text-decoration:none;
+animation:pulse 2s infinite;
+z-index:9999;
+}
+
+/* ANIMAÇÕES */
+@keyframes pulse{
+0%{box-shadow:0 0 0 0 rgba(37,211,102,0.7);}
+70%{box-shadow:0 0 0 15px rgba(37,211,102,0);}
+100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}
+}
+
+@keyframes brilho{100%{left:100%;}}
+</style>
+</head>
+
+<body>
+
+<header>
+Empresa <span>Elite</span>
+</header>
+
+<section class="hero">
+<h1>Soluções de Alto Padrão</h1>
+<p>Experiência, confiança e excelência</p>
+<a href="https://wa.me/5511999999999" class="cta">
+<i class="fa-brands fa-whatsapp"></i> Falar no WhatsApp
+</a>
+</section>
+
+<section>
+<h2>Nossos Serviços</h2>
+<div class="cards">
+<div class="card"><div class="icon"><i class="fa-solid fa-paint-roller"></i></div><h3>Pintura</h3></div>
+<div class="card"><div class="icon"><i class="fa-solid fa-brush"></i></div><h3>Texturas</h3></div>
+<div class="card"><div class="icon"><i class="fa-solid fa-building"></i></div><h3>Comercial</h3></div>
+<div class="card"><div class="icon"><i class="fa-solid fa-screwdriver-wrench"></i></div><h3>Manutenção</h3></div>
+</div>
+
+<div class="contadores">
+<div><div class="numero" data-target="300">0</div><p>Clientes Atendidos</p></div>
+<div><div class="numero" data-target="18">0</div><p>Anos de Experiência</p></div>
+<div><div class="numero" data-target="100">0</div><p>% Satisfação</p></div>
+</div>
+</section>
+
+<section class="faixa-avaliacao">
+<h2>Avaliação 5 Estrelas</h2>
+<div class="stars">
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+</div>
+<p>5.0 no Google</p>
+<a href="#" class="btn-google">Ver Avaliações</a>
+</section>
+
+<footer style="background:#0e2a4d;color:white;padding:40px;text-align:center;">
+<p><i class="fa-solid fa-lock"></i> Site Seguro SSL</p>
+<p>Rua Exemplo, 123 - Sua Cidade - SP</p>
+<p>© 2026 Empresa Elite</p>
+</footer>
+
+<a href="https://wa.me/5511999999999" class="whats-fixo">
+<i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script>
+/* Fade ao rolar */
+const sections=document.querySelectorAll("section");
+window.addEventListener("scroll",()=>{
+sections.forEach(sec=>{
+const top=sec.getBoundingClientRect().top;
+if(top<window.innerHeight-100){
+sec.classList.add("show");
+}
+});
+});
+
+/* Contador animado */
+const counters=document.querySelectorAll(".numero");
+counters.forEach(counter=>{
+counter.innerText="0";
+const update=()=>{
+const target=+counter.getAttribute("data-target");
+const c=+counter.innerText;
+const inc=target/100;
+if(c<target){
+counter.innerText=Math.ceil(c+inc);
+setTimeout(update,20);
+}else{
+counter.innerText=target;
+}
+};
+update();
+});
+</script>
+
+</body>
+</html>
